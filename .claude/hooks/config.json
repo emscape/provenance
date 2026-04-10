@@ -1,0 +1,104 @@
+{
+  "_readme": "Provenance project hook configuration. See .claude/hooks/README.md for full documentation.",
+
+  "project_name": "Provenance",
+
+  "session_start": {
+    "custom_notes": [
+      "Domain logic lives in packages/domain — zero React/Tauri/browser imports allowed",
+      "Zod schemas live in packages/content-schema — no imports from domain or desktop",
+      "Story content (JSON) lives in packages/content — never hardcode content in code",
+      "UI components in apps/desktop must be presentational — no business logic",
+      "Ask: 'Can this be implemented in the domain layer first?' before touching UI",
+      "Platform: Windows only (py launcher, pnpm, Windows paths in configs)"
+    ]
+  },
+
+  "arch_rules": {
+    "enabled": true,
+    "_comment": "Enforces the Provenance package dependency graph. Exit 2 (block) on violation.",
+    "rules": [
+      {
+        "_comment": "packages/domain must be framework-free and must not depend on the UI layer",
+        "package_path": "packages/domain",
+        "forbidden_imports": ["apps/desktop"],
+        "forbidden_frameworks": ["react"],
+        "forbidden_content_pattern": null
+      },
+      {
+        "_comment": "packages/content-schema is the innermost layer — no outward dependencies",
+        "package_path": "packages/content-schema",
+        "forbidden_imports": ["packages/domain", "apps/desktop", "packages/content/"],
+        "forbidden_frameworks": ["react"],
+        "forbidden_content_pattern": null
+      },
+      {
+        "_comment": "UI components must not hardcode story content IDs or narrative strings",
+        "package_path": "apps/desktop/src/components",
+        "forbidden_imports": [],
+        "forbidden_frameworks": [],
+        "forbidden_content_pattern": "(case|document|puzzle|evidence)_[a-z0-9_]+"
+      }
+    ]
+  },
+
+  "content_watch": {
+    "enabled": true,
+    "_comment": "Run schema validation after any JSON file in packages/content is written.",
+    "path_pattern": "packages/content",
+    "file_extensions": [".json"],
+    "validate_command": "pnpm --filter @provenance/content run validate --if-present"
+  },
+
+  "dep_guard": {
+    "enabled": true,
+    "_comment": "Warn before adding any dependency. Provenance must not introduce 3D, canvas, game-engine, or backend libs.",
+    "warn_patterns": [
+      "npm install",
+      "npm i ",
+      "yarn add",
+      "pnpm add",
+      "cargo add",
+      "pip install"
+    ],
+    "custom_message": "Dependency install detected. Confirm: no 3D/canvas/game-engine libs, no backend services, correct target package."
+  },
+
+  "empty_test_guard": {
+    "enabled": true,
+    "_comment": "Block theater tests — test files with no assertions. Domain rules must have real tests.",
+    "test_file_patterns": ["*.test.ts", "*.spec.ts", "*.test.tsx"],
+    "block_empty_describe": true,
+    "block_empty_it": true,
+    "block_todo_tests": false,
+    "_block_todo_tests_note": "Set true to enforce zero it.todo() in strict phases"
+  },
+
+  "todo_format": {
+    "enabled": false,
+    "_comment": "Optional: enforce TODO(owner): format. Enable if the team adopts this convention.",
+    "required_pattern": "TODO\\([^)]+\\):",
+    "on_violation": "warn"
+  },
+
+  "script_guard": {
+    "enabled": true,
+    "_comment": "Warn when pnpm run <script> targets a script that does not exist. Monorepo: checks all packages.",
+    "package_json_paths": [
+      "package.json",
+      "packages/content-schema/package.json",
+      "packages/domain/package.json",
+      "packages/content/package.json",
+      "apps/desktop/package.json"
+    ],
+    "on_missing": "warn",
+    "_on_missing_note": "warn is safer in a monorepo — workspace-scoped commands may not match root scripts"
+  },
+
+  "commands": {
+    "_comment": "Reference commands — shown in session banner. Not auto-run (use content_watch for that).",
+    "test": "pnpm test",
+    "typecheck": "pnpm typecheck",
+    "validate": "pnpm validate"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@provenance/content",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "validate": "echo 'Content validation not yet implemented (Phase 3)'"
+  },
+  "dependencies": {
+    "@provenance/content-schema": "workspace:*"
+  }
+}

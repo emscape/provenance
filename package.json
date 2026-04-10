@@ -1,0 +1,14 @@
+{
+  "name": "provenance",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "pnpm -r --if-present run test",
+    "typecheck": "pnpm -r run typecheck",
+    "validate": "pnpm -r --if-present run validate"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0"
+  }
+}

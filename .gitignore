@@ -1,0 +1,64 @@
+# ── Dependencies ──────────────────────────────────────────────────────────────
+node_modules/
+.pnpm-store/
+
+# ── Build outputs ─────────────────────────────────────────────────────────────
+dist/
+build/
+out/
+.vite/
+apps/desktop/dist/
+
+# ── Tauri (Rust build artifacts — also covered by src-tauri/.gitignore) ───────
+apps/desktop/src-tauri/target/
+# Tauri-generated capability schemas (auto-generated, not authored)
+apps/desktop/src-tauri/gen/
+
+# ── TypeScript ─────────────────────────────────────────────────────────────────
+*.tsbuildinfo
+
+# ── Lockfiles — DO NOT ignore these ──────────────────────────────────────────
+# pnpm-lock.yaml  ← committed (monorepo convention)
+# Cargo.lock      ← committed for apps (not libraries)
+
+# ── Environment / secrets ──────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+secrets/
+*.key
+*.pem
+
+# ── Docs (working notes — gitignored per CLAUDE.md) ───────────────────────────
+# docs/ contains health reports, TODOs, architecture notes, deployment guides.
+# These are working documents that change frequently and may contain local config.
+docs/
+
+# ── OS artifacts ──────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ── Editor ────────────────────────────────────────────────────────────────────
+# Keep .vscode/extensions.json (useful for onboarding), ignore personal settings
+.vscode/settings.json
+.vscode/launch.json
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# ── Test / coverage ───────────────────────────────────────────────────────────
+coverage/
+.nyc_output/
+
+# ── Claude Code local overrides (personal, not shared) ────────────────────────
+.claude/settings.local.json
